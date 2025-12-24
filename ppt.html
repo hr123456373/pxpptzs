@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI赋能文创产品设计课程创新工作流</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-blue: #4361ee;
+            --primary-purple: #7209b7;
+            --primary-pink: #f72585;
+            --primary-green: #06d6a0;
+            --primary-yellow: #ffd166;
+            --primary-cyan: #4cc9f0;
+            --glow-blue: rgba(67, 97, 238, 0.8);
+            --glow-purple: rgba(114, 9, 183, 0.8);
+            --glow-pink: rgba(247, 37, 133, 0.8);
+            --glow-green: rgba(6, 214, 160, 0.8);
+            --glow-cyan: rgba(76, 201, 240, 0.8);
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: #0a0e17;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* 背景粒子效果 */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        /* 流动线条背景 */
+        .flow-lines {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .flow-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
+            height: 1px;
+            width: 100%;
+            opacity: 0.1;
+            animation: flowLine 15s linear infinite;
+        }
+        
+        @keyframes flowLine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* 头部区域 */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px 30px;
+            background: rgba(10, 14, 23, 0.7);
+            border-radius: 20px;
+            border: 1px solid rgba(76, 201, 240, 0.2);
+            box-shadow: 
+                0 0 30px rgba(67, 97, 238, 0.3),
+                inset 0 0 30px rgba(67, 97, 238, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--primary-cyan),
+                var(--primary-blue),
+                var(--primary-purple),
+                transparent);
+            animation: headerGlow 4s linear infinite;
+        }
+        
+        @keyframes headerGlow {
+            0% { background-position: -100% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #4cc9f0, #4361ee, #7209b7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(76, 201, 240, 0.5);
+            animation: textShine 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes textShine {
+            0% { text-shadow: 0 0 10px rgba(76, 201, 240, 0.5); }
+            100% { text-shadow: 0 0 30px rgba(76, 201, 240, 0.8), 0 0 40px rgba(67, 97, 238, 0.6); }
+        }
+        
+        .header h2 {
+            font-size: 1.5rem;
+            color: #b8c1ec;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+        
+        /* AI工具区域 */
+        .ai-tools-section {
+            background: rgba(10, 14, 23, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 50px;
+            border: 1px solid rgba(76, 201, 240, 0.2);
+            box-shadow: 
+                0 0 20px rgba(67, 97, 238, 0.2),
+                inset 0 0 20px rgba(67, 97, 238, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-tools-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #4cc9f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+        }
+        
+        .ai-tools-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
+        }
+        
+        .ai-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .ai-tool-card {
+            background: rgba(20, 25, 40, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(76, 201, 240, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .ai-tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(76, 201, 240, 0.1), transparent);
+            transition: left 0.7s ease;
+            z-index: -1;
+        }
+        
+        .ai-tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 10px 25px rgba(76, 201, 240, 0.3),
+                0 0 30px rgba(67, 97, 238, 0.2);
+            border-color: var(--primary-cyan);
+        }
+        
+        .ai-tool-card:hover::before {
+            left: 100%;
+        }
+        
+        .tool-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-logo::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, transparent, var(--primary-cyan), transparent);
+            animation: rotateLogo 3s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes rotateLogo {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 工作流程区域 */
+        .workflow-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        /* 增强流动箭头系统 */
+        .flow-arrow-system {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .flow-arrow {
+            position: absolute;
+            width: 5px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--primary-cyan), transparent);
+            border-radius: 5px;
+            filter: blur(1px);
+            animation: flowArrow 3s linear infinite;
+            box-shadow: 
+                0 0 20px var(--primary-cyan),
+                0 0 40px rgba(76, 201, 240, 0.5);
+        }
+        
+        @keyframes flowArrow {
+            0% {
+                transform: translateY(-100px) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(calc(100vh + 100px)) scale(1.2);
+                opacity: 0;
+            }
+        }
+        
+        .flow-arrow-particle {
+            position: absolute;
+            width: 3px;
+            height: 30px;
+            background: linear-gradient(to bottom, transparent, var(--primary-cyan), transparent);
+            border-radius: 3px;
+            filter: blur(0.5px);
+            animation: flowParticle 4s linear infinite;
+        }
+        
+        @keyframes flowParticle {
+            0% {
+                transform: translateY(-50px) scale(0.3);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            80% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(calc(100vh + 50px)) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        /* 阶段连接箭头 - 增强版 */
+        .phase-connector {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 80px;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary-cyan), var(--primary-blue), var(--primary-purple));
+            z-index: 0;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+        
+        .phase-connector::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: connectorFlow 2s linear infinite;
+        }
+        
+        @keyframes connectorFlow {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        
+        .phase-connector::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            border-bottom: 4px solid var(--primary-cyan);
+            border-right: 4px solid var(--primary-cyan);
+            transform: translateX(-50%) rotate(45deg);
+            box-shadow: 0 0 25px var(--primary-cyan);
+            animation: arrowPulse 2s infinite;
+        }
+        
+        @keyframes arrowPulse {
+            0%, 100% { 
+                box-shadow: 0 0 15px var(--primary-cyan);
+                opacity: 1;
+            }
+            50% { 
+                box-shadow: 0 0 30px var(--primary-cyan), 0 0 50px rgba(76, 201, 240, 0.7);
+                opacity: 0.8;
+            }
+        }
+        
+        /* 阶段样式 */
+        .phase {
+            background: rgba(20, 25, 40, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+        
+        .phase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, 
+                var(--primary-blue),
+                var(--primary-purple),
+                var(--primary-pink),
+                var(--primary-green),
+                var(--primary-yellow));
+            opacity: 0.7;
+        }
+        
+        .phase:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(67, 97, 238, 0.2);
+        }
+        
+        .phase-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .phase-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            border-radius: 50%;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-right: 25px;
+            box-shadow: 0 5px 20px rgba(67, 97, 238, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .phase-number::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            z-index: -1;
+            animation: rotatePhaseNumber 4s linear infinite;
+        }
+        
+        @keyframes rotatePhaseNumber {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .phase-title {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #4cc9f0, #a5b4fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .phase-content {
+            padding-left: 85px;
+        }
+        
+        /* 步骤样式 */
+        .process-step {
+            display: flex;
+            margin-bottom: 25px;
+            align-items: flex-start;
+            position: relative;
+        }
+        
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-icon::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, transparent, var(--primary-cyan), transparent);
+            animation: rotateIcon 3s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes rotateIcon {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .step-desc {
+            color: #b8c1ec;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        
+        /* 工具标签样式 */
+        .tools-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        
+        .tool-tag {
+            background: rgba(247, 37, 133, 0.15);
+            border: 1px solid var(--primary-pink);
+            color: #ffa8d9;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .tool-tag:hover {
+            background: rgba(247, 37, 133, 0.3);
+            box-shadow: 0 0 15px rgba(247, 37, 133, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .tool-tag:hover::before {
+            left: 100%;
+        }
+        
+        /* 产出样式 */
+        .output {
+            background: rgba(6, 214, 160, 0.1);
+            border: 1px solid var(--primary-green);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .output::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary-green);
+            box-shadow: 0 0 15px var(--primary-green);
+        }
+        
+        .output-title {
+            color: var(--primary-green);
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* 二维码区域 */
+        .qr-section {
+            text-align: center;
+            margin: 50px 0;
+            padding: 40px;
+            background: rgba(10, 14, 23, 0.7);
+            border-radius: 20px;
+            border: 1px solid rgba(76, 201, 240, 0.2);
+            box-shadow: 
+                0 0 30px rgba(67, 97, 238, 0.3),
+                inset 0 0 30px rgba(67, 97, 238, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .qr-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #4cc9f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .qr-container {
+            display: inline-block;
+            padding: 25px;
+            background: rgba(20, 25, 40, 0.8);
+            border-radius: 15px;
+            margin: 25px 0;
+            border: 1px solid rgba(76, 201, 240, 0.3);
+            box-shadow: 0 0 25px rgba(76, 201, 240, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .qr-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                var(--primary-cyan), 
+                var(--primary-blue), 
+                var(--primary-purple), 
+                var(--primary-pink));
+            z-index: -1;
+            border-radius: 17px;
+            animation: qrBorderGlow 3s linear infinite;
+        }
+        
+        @keyframes qrBorderGlow {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+        
+        .qr-code {
+            width: 220px;
+            height: 220px;
+            background: #111827;
+            margin: 0 auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .qr-code::before, .qr-code::after {
+            content: "";
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--primary-cyan);
+            box-shadow: 0 0 15px var(--primary-cyan);
+        }
+        
+        .qr-code::before {
+            top: 15px;
+            left: 15px;
+            border-radius: 10px;
+        }
+        
+        .qr-code::after {
+            top: 15px;
+            right: 15px;
+            border-radius: 10px;
+        }
+        
+        .qr-code-inner {
+            width: 150px;
+            height: 150px;
+            background: repeating-linear-gradient(0deg, 
+                transparent, 
+                transparent 7px, 
+                rgba(76, 201, 240, 0.1) 7px, 
+                rgba(76, 201, 240, 0.1) 14px);
+            position: relative;
+        }
+        
+        /* 流动数据可视化 */
+        .data-flow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .data-node {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--primary-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--primary-cyan);
+            animation: nodePulse 3s infinite;
+        }
+        
+        @keyframes nodePulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.5); opacity: 1; }
+        }
+        
+        .data-stream {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--primary-cyan), transparent);
+            animation: dataStream 4s linear infinite;
+        }
+        
+        @keyframes dataStream {
+            0% { transform: translateY(-100px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(calc(100vh + 100px)); opacity: 0; }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .header h1 {
+                font-size: 2.4rem;
+            }
+            
+            .ai-tools-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+            
+            .phase-content {
+                padding-left: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header h2 {
+                font-size: 1.2rem;
+            }
+            
+            .phase-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .phase-number {
+                margin-bottom: 20px;
+            }
+            
+            .phase-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 流动线条背景 -->
+    <div class="flow-lines" id="flowLines"></div>
+    
+    <!-- 粒子背景 -->
+    <div id="particles-js"></div>
+    
+    <!-- 流动数据可视化 -->
+    <div class="data-flow" id="dataFlow"></div>
+    
+    <!-- 增强流动箭头系统 -->
+    <div class="flow-arrow-system" id="flowArrowSystem"></div>
+    
+    <div class="container">
+        <!-- 头部区域 -->
+        <div class="header">
+            <h1>AI赋能文创产品设计课程创新工作流</h1>
+            <h2>从课程重构到AI短片共创的全流程可视化展示</h2>
+            <div style="margin-top: 20px;">
+                <span style="display: inline-block; background: rgba(67, 97, 238, 0.2); border: 1px solid rgba(67, 97, 238, 0.5); padding: 8px 20px; border-radius: 20px; margin: 0 10px; color: #a5b4fc; font-size: 0.9rem; animation: tagPulse 3s infinite;">
+                    <i class="fas fa-robot"></i> AI工具链全流程应用
+                </span>
+                <span style="display: inline-block; background: rgba(114, 9, 183, 0.2); border: 1px solid rgba(114, 9, 183, 0.5); padding: 8px 20px; border-radius: 20px; margin: 0 10px; color: #d8b4fe; font-size: 0.9rem; animation: tagPulse 3s infinite; animation-delay: 0.5s;">
+                    <i class="fas fa-graduation-cap"></i> 职业教育创新项目
+                </span>
+                <span style="display: inline-block; background: rgba(6, 214, 160, 0.2); border: 1px solid rgba(6, 214, 160, 0.5); padding: 8px 20px; border-radius: 20px; margin: 0 10px; color: #8cfae6; font-size: 0.9rem; animation: tagPulse 3s infinite; animation-delay: 1s;">
+                    <i class="fas fa-video"></i> 教学实践可视化
+                </span>
+            </div>
+        </div>
+        
+        <!-- AI工具区域 -->
+        <div class="ai-tools-section">
+            <h2 class="ai-tools-title"><i class="fas fa-microchip"></i> 核心AI工具链</h2>
+            <div class="ai-tools-grid">
+                <div class="ai-tool-card">
+                    <div class="tool-logo" style="background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="tool-name">千问/通义</h3>
+                    <p class="tool-desc">课程大纲梳理与内容分析，智能提取课程结构</p>
+                </div>
+                
+                <div class="ai-tool-card">
+                    <div class="tool-logo" style="background: linear-gradient(135deg, var(--primary-pink), #b5179e);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="tool-name">DeepSeek</h3>
+                    <p class="tool-desc">提示词优化与剧本生成，多方案智能创作</p>
+                </div>
+                
+                <div class="ai-tool-card">
+                    <div class="tool-logo" style="background: linear-gradient(135deg, var(--primary-purple), #560bad);">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3 class="tool-name">豆包AI</h3>
+                    <p class="tool-desc">PPT智能生成与分镜描述，多模态内容创作</p>
+                </div>
+                
+                <div class="ai-tool-card">
+                    <div class="tool-logo" style="background: linear-gradient(135deg, var(--primary-green), #049c7c);">
+                        <i class="fas fa-file-powerpoint"></i>
+                    </div>
+                    <h3 class="tool-name">WPS AI</h3>
+                    <p class="tool-desc">智能课件生成与优化，一体化办公解决方案</p>
+                </div>
+                
+                <div class="ai-tool-card">
+                    <div class="tool-logo" style="background: linear-gradient(135deg, #ff9e00, #ff7b00);">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3 class="tool-name">即梦/Stable Diffusion</h3>
+                    <p class="tool-desc">AI动画视频生成，视觉内容智能创作</p>
+                </div>
+                
+                <div class="ai-tool-card">
+                    <div class="tool-logo" style="background: linear-gradient(135deg, var(--primary-cyan), #3a86ff);">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3 class="tool-name">ComfyUI/木兰</h3>
+                    <p class="tool-desc">工作流规划与可视化，复杂流程节点管理</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 工作流程区域 -->
+        <div class="workflow-container">
+            <!-- 阶段一 -->
+            <div class="phase phase-1" style="border-color: rgba(67, 97, 238, 0.5);">
+                <div class="phase-header">
+                    <div class="phase-number">1</div>
+                    <h2 class="phase-title">课程准备与重构</h2>
+                </div>
+                <div class="phase-content">
+                    <div class="process-step">
+                        <div class="step-icon" style="background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));">
+                            <i class="fas fa-file-import"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title"><i class="fas fa-sign-in-alt mr-2"></i> 输入源</div>
+                            <div class="step-desc">现有课程PPT文档，传统教学材料的数字化转换起点</div>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-icon" style="background: linear-gradient(135deg, var(--primary-pink), #b5179e);">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title"><i class="fas fa-tasks mr-2"></i> 关键动作</div>
+                            <div class="step-desc">大纲智能梳理与内容AI填充，使用工具优化课程结构</div>
+                            <div class="tools-container">
+                                <span class="tool-tag"><i class="fas fa-comments"></i> 千问：大纲智能梳理</span>
+                                <span class="tool-tag"><i class="fas fa-brain"></i> DeepSeek：内容AI填充</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="output">
+                        <div class="output-title"><i class="fas fa-box-open"></i> 产出成果</div>
+                        <p><strong>结构化的AI生成指令集</strong> - 用于后续AI课件生成的标准化提示词模板，包含教学目标、知识点结构、评估标准等要素</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 阶段连接箭头 -->
+            <div class="phase-connector" style="top: 380px;"></div>
+            
+            <!-- 阶段二 -->
+            <div class="phase phase-2" style="border-color: rgba(114, 9, 183, 0.5); margin-top: 100px;">
+                <div class="phase-header">
+                    <div class="phase-number">2</div>
+                    <h2 class="phase-title">AI辅助课件生成与选择</h2>
+                </div>
+                <div class="phase-content">
+                    <div class="process-step">
+                        <div class="step-icon" style="background: linear-gradient(135deg, var(--primary-purple), #560bad);">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title"><i class="fas fa-bolt mr-2"></i> 多工具并行生成</div>
+                            <div class="step-desc">将结构化指令同时喂给三个AI生成工具，获取多样化设计风格</div>
+                            <div class="tools-container">
+                                <span class="tool-tag"><i class="fas fa-comments"></i> 千问通义：结构化生成</span>
+                                <span class="tool-tag"><i class="fas fa-cube"></i> 豆包AI：创意设计</span>
+                                <span class="tool-tag"><i class="fas fa-file-powerpoint"></i> WPS AI：专业排版</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-icon" style="background: linear-gradient(135deg, var(--primary-yellow), #ffb347);">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title"><i class="fas fa-balance-scale mr-2"></i> 对比评估与决策</div>
+                            <div class="step-desc">从三个不同风格的PPT初稿中，基于教学设计原则选定最优模板作为课程基础框架</div>
+                            <div class="tools-container">
+                                <span class="tool-tag"><i class="fas fa-chart-line"></i> 教学设计评估</span>
+                                <span class="tool-tag"><i class="fas fa-eye"></i> 视觉吸引力评估</span>
+                                <span class="tool-tag"><i class="fas fa-cogs"></i> 技术可行性评估</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="output">
+                        <div class="output-title"><i class="fas fa-check-circle"></i> 决策结果</div>
+                        <p><strong>最优课件模板</strong> - 经过综合评估选定的教学课件框架，具备良好的教学逻辑与视觉呈现</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 阶段连接箭头 -->
+            <div class="phase-connector" style="top: 800px;"></div>
+            
+            <!-- 阶段三 -->
+            <div class="phase phase-3" style="border-color: rgba(247, 37, 133, 0.5); margin-top: 100px;">
+                <div class="phase-header">
+                    <div class="phase-number">3</div>
+                    <h2 class="phase-title">互动智能体集成</h2>
+                </div>
+                <div class="phase-content">
+                    <div class="process-step">
+                        <div class="step-icon" style="background: linear-gradient(135deg, var(--primary-pink), #b5179e);">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title"><i class="fas fa-code-branch mr-2"></i> 智能体嵌入</div>
+                            <div class="step-desc">在选定PPT的开场页添加AI智能体，创建交互式学习入口，增强教学互动性</div>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-icon" style="background: linear-gradient(135deg, var(--primary-green), #049c7c);">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title"><i class="fas fa-expand-alt mr-2"></i> 实现形式</div>
+                            <div class="step-desc">生成专属动态二维码，学生扫码即可接入AI助教系统，实现无缝连接</div>
+                            <div class="tools-container">
+                                <span class="tool-tag"><i class="fas fa-qrcode"></i> 动态二维码生成</span>
+                                <span class="tool-tag"><i class="fas fa-link"></i> 智能体链接嵌入</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="output">
+                        <div class="output-title"><i class="fas fa-graduation-cap"></i> 教学功能实现</div>
+                        <p><strong>实时问答互动系统</strong> - 学生通过扫码进入智能体，随时提问获取即时解答，支持语音、文字多模态交互，增强课堂互动性与个性化学习支持</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 阶段连接箭头 -->
+            <div class="phase-connector" style="top: 1220px;"></div>
+            
+            <!-- 阶段四 -->
+            <div class="phase phase-4" style="border-color: rgba(6, 214, 160, 0.5); margin-top: 100px;">
+                <div class="phase-header">
+                    <div class="phase-number">4</div>
+                    <h2 class="phase-title">AI视频短片共创（核心协作流程）</h2>
+                </div>
+                <div class="phase-content">
+                    <div class="process-step">
+                        <div class="step-icon" style="background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title"><i class="fas fa-users mr-2"></i> 主题确立</div>
+                            <div class="step-desc">小组协作讨论 → 选定"郑老师的大槐树"文化主题，确定创作方向与核心价值观</div>
+                            <div class="tools-container">
+                                <span class="tool-tag"><i class="fas fa-comments"></i> 小组头脑风暴</span>
+                                <span class="tool-tag"><i class="fas fa-vote-yea"></i> 主题投票决策</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-icon" style="background: linear-gradient(135deg, var(--primary-pink), #b5179e);">
+                            <i class="fas fa-scroll"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title"><i class="fas fa-pen-fancy mr-2"></i> 剧本生成</div>
+                            <div class="step-desc">使用DeepSeek生成3个剧本方案，基于文化内涵与教学价值择优选定其一</div>
+                            <div class="tools-container">
+                                <span class="tool-tag"><i class="fas fa-brain"></i> DeepSeek：多方案生成</span>
+                                <span class="tool-tag"><i class="fas fa-filter"></i> 教学价值评估</span>
+                                <span class="tool-tag"><i class="fas fa-check-double"></i> 文化内涵审核</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-icon" style="background: linear-gradient(135deg, var(--primary-cyan), #3a86ff);">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title"><i class="fas fa-sitemap mr-2"></i> 工作流规划</div>
+                            <div class="step-desc">使用ComfyUI/木兰生成五幕可视化工作流，明确每幕的制作要求与技术路径</div>
+                            <div class="tools-container">
+                                <span class="tool-tag"><i class="fas fa-project-diagram"></i> ComfyUI/木兰：工作流设计</span>
+                                <span class="tool-tag"><i class="fas fa-divide"></i> 五幕结构分解</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-icon" style="background: linear-gradient(135deg, var(--primary-purple), #560bad);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title"><i class="fas fa-user-friends mr-2"></i> 分组制作</div>
+                            <div class="step-desc">每小组负责一幕，五组并行制作，培养团队协作与项目管理能力</div>
+                            <div class="tools-container">
+                                <span class="tool-tag"><i class="fas fa-cube"></i> 豆包：分镜智能生成</span>
+                                <span class="tool-tag"><i class="fas fa-film"></i> 即梦/Stable Diffusion：动画生成</span>
+                                <span class="tool-tag"><i class="fas fa-sync-alt"></i> 并行工作流</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-icon" style="background: linear-gradient(135deg, var(--primary-green), #049c7c);">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title"><i class="fas fa-edit mr-2"></i> 后期合成与优化</div>
+                            <div class="step-desc">教师汇总所有素材，添加数字人口型、音频、特效等后期效果，完成作品整合</div>
+                            <div class="tools-container">
+                                <span class="tool-tag"><i class="fas fa-user-circle"></i> D-ID/HeyGen：数字人口型同步</span>
+                                <span class="tool-tag"><i class="fas fa-music"></i> 音频合成处理</span>
+                                <span class="tool-tag"><i class="fas fa-star"></i> 视觉特效增强</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="output">
+                        <div class="output-title"><i class="fas fa-film"></i> 最终产出成果</div>
+                        <p><strong>完整的AI创意短片《大槐树》</strong> - 小组协作完成的主题AI视频作品，融合文化传承与技术创新，具备完整的叙事结构与视觉表现力</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 阶段连接箭头 -->
+            <div class="phase-connector" style="top: 1950px;"></div>
+            
+            <!-- 阶段五 -->
+            <div class="phase phase-5" style="border-color: rgba(255, 209, 102, 0.5); margin-top: 100px;">
+                <div class="phase-header">
+                    <div class="phase-number">5</div>
+                    <h2 class="phase-title">成果整合与教学应用</h2>
+                </div>
+                <div class="phase-content">
+                    <div class="process-step">
+                        <div class="step-icon" style="background: linear-gradient(135deg, var(--primary-yellow), #ffb347);">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title"><i class="fas fa-puzzle-piece mr-2"></i> 最终成果整合</div>
+                            <div class="step-desc">将三大核心成果融合为完整的教学资源包，形成可复用、可扩展的教学模板</div>
+                            <div class="tools-container">
+                                <span class="tool-tag" style="background: rgba(67, 97, 238, 0.2); border-color: var(--primary-blue); color: #a5b4fc;"><i class="fas fa-file-powerpoint"></i> 优化后的PPT课件</span>
+                                <span class="tool-tag" style="background: rgba(247, 37, 133, 0.2); border-color: var(--primary-pink); color: #ffa8d9;"><i class="fas fa-qrcode"></i> 嵌入式智能体二维码</span>
+                                <span class="tool-tag" style="background: rgba(6, 214, 160, 0.2); border-color: var(--primary-green); color: #8cfae6;"><i class="fas fa-film"></i> AI创意短片</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-icon" style="background: linear-gradient(135deg, var(--primary-cyan), #3a86ff);">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title"><i class="fas fa-university mr-2"></i> 教学应用场景</div>
+                            <div class="step-desc">用于实际课堂教学，展示AI工具在文创设计从概念到呈现的全链路应用，培养学生的AI辅助设计能力、团队协作能力与创新思维</div>
+                            <div class="tools-container">
+                                <span class="tool-tag"><i class="fas fa-chalkboard"></i> 课堂教学展示</span>
+                                <span class="tool-tag"><i class="fas fa-laptop-code"></i> 学生实践指导</span>
+                                <span class="tool-tag"><i class="fas fa-share-alt"></i> 教学成果推广</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="output">
+                        <div class="output-title"><i class="fas fa-infinity"></i> 可持续教学循环</div>
+                        <p><strong>AI赋能的教学创新生态</strong> - 建立可复制、可扩展的教学模式，形成"学习-实践-创新-分享"的良性循环，推动职业教育数字化转型</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 二维码区域 -->
+        <div class="qr-section">
+            <h2 class="qr-title"><i class="fas fa-qrcode"></i> 项目访问二维码</h2>
+            <p>扫描此二维码可随时访问本工作流程图，方便教学展示、学生自学与同行交流</p>
+            
+            <div class="qr-container">
+                <div class="qr-code">
+                    <div class="qr-code-inner"></div>
+                </div>
+            </div>
+            
+            <div class="qr-info">
+                <p><i class="fas fa-info-circle"></i> 提示：将此页面部署后，使用二维码生成工具生成当前网址的二维码</p>
+                <p>部署后网址示例：https://your-domain.com/ai-workflow</p>
+                <p><i class="fas fa-mobile-alt"></i> 支持移动端访问，响应式设计适配各类设备</p>
+            </div>
+            
+            <a href="#" class="download-btn" onclick="downloadSVG()" style="display: inline-block; background: linear-gradient(90deg, var(--primary-blue), var(--primary-purple)); color: white; padding: 15px 35px; border-radius: 30px; text-decoration: none; font-weight: bold; margin-top: 25px; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(67, 97, 238, 0.5);">
+                <i class="fas fa-download"></i> 下载高清SVG结构图
+            </a>
+        </div>
+        
+        <div style="text-align: center; margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: #b8c1ec; font-size: 0.9rem;">
+            <p>职业教育创新项目 | AI赋能文创产品设计课程 | 全流程可视化展示</p>
+            <p>© 2023 文创产品设计教学创新团队 | 设计：AI辅助生成 + 人工优化 | 版本：流动箭头增强版 3.0</p>
+            <p><i class="fas fa-sync-alt"></i> 本页面内容将根据实际教学实践持续更新与优化</p>
+        </div>
+    </div>
+    
+    <!-- 粒子效果库 -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // 初始化增强版粒子背景 - 更流动、更连贯
+        document.addEventListener('DOMContentLoaded', function() {
+            // 增强版粒子配置 - 创建流动效果
+            particlesJS('particles-js', {
+                particles: {
+                    number: { 
+                        value: 150, 
+                        density: { 
+                            enable: true, 
+                            value_area: 1000 
+                        } 
+                    },
+                    color: { 
+                        value: ["#4cc9f0", "#4361ee", "#7209b7"] 
+                    },
+                    shape: {
+                        type: "circle",
+                        stroke: {
+                            width: 0,
+                            color: "#000000"
+                        }
+                    },
+                    opacity: {
+                        value: 0.6,
+                        random: true,
+                        anim: {
+                            enable: true,
+                            speed: 1,
+                            opacity_min: 0.3,
+                            sync: false
+                        }
+                    },
+                    size: {
+                        value: 2,
+                        random: true,
+                        anim: {
+                            enable: true,
+                            speed: 2,
+                            size_min: 0.5,
+                            sync: false
+                        }
+                    },
+                    line_linked: {
+                        enable: true,
+                        distance: 120,
+                        color: "#4cc9f0",
+                        opacity: 0.3,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 3,
+                        direction: "bottom",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false,
+                        attract: {
+                            enable: true,
+                            rotateX: 600,
+                            rotateY: 1200
+                        }
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: {
+                            enable: true,
+                            mode: "grab"
+                        },
+                        onclick: {
+                            enable: true,
+                            mode: "push"
+                        }
+                    },
+                    modes: {
+                        grab: {
+                            distance: 200,
+                            line_linked: {
+                                opacity: 0.5
+                            }
+                        },
+                        push: {
+                            particles_nb: 4
+                        }
+                    }
+                },
+                retina_detect: true
+            });
+            
+            // 创建流动线条背景
+            const flowLines = document.getElementById('flowLines');
+            for (let i = 0; i < 20; i++) {
+                const line = document.createElement('div');
+                line.className = 'flow-line';
+                line.style.top = `${Math.random() * 100}%`;
+                line.style.height = `${Math.random() * 2 + 1}px`;
+                line.style.opacity = `${Math.random() * 0.1 + 0.05}`;
+                line.style.animationDelay = `${Math.random() * 15}s`;
+                line.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                flowLines.appendChild(line);
+            }
+            
+            // 创建增强流动箭头系统
+            const flowArrowSystem = document.getElementById('flowArrowSystem');
+            
+            // 创建主流动箭头
+            function createFlowArrows() {
+                // 创建主要流动箭头
+                for (let i = 0; i < 15; i++) {
+                    const arrow = document.createElement('div');
+                    arrow.className = 'flow-arrow';
+                    arrow.style.left = `${Math.random() * 100}%`;
+                    arrow.style.animationDelay = `${Math.random() * 3}s`;
+                    arrow.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                    arrow.style.height = `${Math.random() * 100 + 80}px`;
+                    arrow.style.opacity = `${Math.random() * 0.5 + 0.3}`;
+                    flowArrowSystem.appendChild(arrow);
+                }
+                
+                // 创建流动粒子
+                for (let i = 0; i < 30; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'flow-arrow-particle';
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.animationDelay = `${Math.random() * 4}s`;
+                    particle.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                    particle.style.height = `${Math.random() * 40 + 20}px`;
+                    particle.style.opacity = `${Math.random() * 0.4 + 0.2}`;
+                    
+                    // 随机颜色
+                    const colors = ["#4cc9f0", "#4361ee", "#7209b7", "#f72585"];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.background = `linear-gradient(to bottom, transparent, ${color}, transparent)`;
+                    
+                    flowArrowSystem.appendChild(particle);
+                }
+            }
+            
+            // 创建数据流可视化
+            function createDataFlow() {
+                const dataFlow = document.getElementById('dataFlow');
+                
+                // 创建数据节点
+                for (let i = 0; i < 20; i++) {
+                    const node = document.createElement('div');
+                    node.className = 'data-node';
+                    node.style.left = `${Math.random() * 100}%`;
+                    node.style.top = `${Math.random() * 100}%`;
+                    node.style.animationDelay = `${Math.random() * 3}s`;
+                    
+                    // 随机颜色
+                    const colors = ["#4cc9f0", "#4361ee", "#7209b7", "#06d6a0"];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    node.style.background = color;
+                    node.style.boxShadow = `0 0 20px ${color}`;
+                    
+                    dataFlow.appendChild(node);
+                }
+                
+                // 创建数据流
+                for (let i = 0; i < 15; i++) {
+                    const stream = document.createElement('div');
+                    stream.className = 'data-stream';
+                    stream.style.left = `${Math.random() * 100}%`;
+                    stream.style.animationDelay = `${Math.random() * 4}s`;
+                    stream.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                    stream.style.height = `${Math.random() * 150 + 80}px`;
+                    
+                    // 随机颜色
+                    const colors = ["#4cc9f0", "#4361ee", "#7209b7", "#06d6a0"];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    stream.style.background = `linear-gradient(to bottom, transparent, ${color}, transparent)`;
+                    
+                    dataFlow.appendChild(stream);
+                }
+            }
+            
+            // 初始化流动效果
+            createFlowArrows();
+            createDataFlow();
+            
+            // 定期更新流动箭头，保持动态感
+            setInterval(() => {
+                // 随机移除一些箭头并添加新的
+                const arrows = document.querySelectorAll('.flow-arrow, .flow-arrow-particle');
+                if (arrows.length > 40) {
+                    for (let i = 0; i < 5; i++) {
+                        if (arrows[i]) {
+                            arrows[i].remove();
+                        }
+                    }
+                }
+                
+                // 添加新的流动箭头
+                for (let i = 0; i < 3; i++) {
+                    const arrow = document.createElement('div');
+                    arrow.className = 'flow-arrow';
+                    arrow.style.left = `${Math.random() * 100}%`;
+                    arrow.style.animationDelay = '0s';
+                    arrow.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                    arrow.style.height = `${Math.random() * 100 + 80}px`;
+                    arrow.style.opacity = `${Math.random() * 0.5 + 0.3}`;
+                    flowArrowSystem.appendChild(arrow);
+                }
+                
+                // 添加新的流动粒子
+                for (let i = 0; i < 5; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'flow-arrow-particle';
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.animationDelay = '0s';
+                    particle.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                    particle.style.height = `${Math.random() * 40 + 20}px`;
+                    particle.style.opacity = `${Math.random() * 0.4 + 0.2}`;
+                    
+                    const colors = ["#4cc9f0", "#4361ee", "#7209b7", "#f72585"];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.background = `linear-gradient(to bottom, transparent, ${color}, transparent)`;
+                    
+                    flowArrowSystem.appendChild(particle);
+                }
+            }, 3000);
+            
+            // 添加阶段动画
+            const phases = document.querySelectorAll('.phase');
+            phases.forEach((phase, index) => {
+                // 初始状态
+                phase.style.opacity = '0';
+                phase.style.transform = 'translateY(30px)';
+                
+                // 延迟显示
+                setTimeout(() => {
+                    phase.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    phase.style.opacity = '1';
+                    phase.style.transform = 'translateY(0)';
+                }, index * 300);
+            });
+            
+            // 添加鼠标交互效果
+            document.addEventListener('mousemove', function(e) {
+                // 创建鼠标跟随光晕
+                const glow = document.createElement('div');
+                glow.style.position = 'fixed';
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+                glow.style.width = '100px';
+                glow.style.height = '100px';
+                glow.style.background = 'radial-gradient(circle, rgba(76, 201, 240, 0.2) 0%, transparent 70%)';
+                glow.style.borderRadius = '50%';
+                glow.style.pointerEvents = 'none';
+                glow.style.zIndex = '9998';
+                glow.style.transform = 'translate(-50%, -50%)';
+                
+                document.body.appendChild(glow);
+                
+                // 移除光晕效果
+                setTimeout(() => {
+                    glow.style.opacity = '0';
+                    glow.style.transition = 'opacity 0.5s ease';
+                    
+                    setTimeout(() => {
+                        if (glow.parentElement) {
+                            document.body.removeChild(glow);
+                        }
+                    }, 500);
+                }, 200);
+            });
+            
+            // 添加滚动视差效果
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallaxElements = document.querySelectorAll('.phase, .ai-tool-card');
+                
+                parallaxElements.forEach((element, index) => {
+                    const rate = scrolled * 0.03;
+                    element.style.transform = `translateY(${rate}px)`;
+                });
+                
+                // 流动箭头也随滚动变化
+                const flowArrows = document.querySelectorAll('.flow-arrow, .flow-arrow-particle');
+                flowArrows.forEach(arrow => {
+                    const rate = scrolled * 0.01;
+                    arrow.style.transform = `translateY(${rate}px)`;
+                });
+            });
+        });
+        
+        // 模拟下载SVG功能
+        function downloadSVG() {
+            const modal = document.createElement('div');
+            modal.style.position = 'fixed';
+            modal.style.top = '0';
+            modal.style.left = '0';
+            modal.style.width = '100%';
+            modal.style.height = '100%';
+            modal.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+            modal.style.display = 'flex';
+            modal.style.alignItems = 'center';
+            modal.style.justifyContent = 'center';
+            modal.style.zIndex = '1000';
+            
+            const modalContent = document.createElement('div');
+            modalContent.style.background = 'linear-gradient(135deg, #1a1f38, #0a0e17)';
+            modalContent.style.padding = '40px';
+            modalContent.style.borderRadius = '15px';
+            modalContent.style.border = '1px solid rgba(76, 201, 240, 0.3)';
+            modalContent.style.boxShadow = '0 0 40px rgba(76, 201, 240, 0.4)';
+            modalContent.style.maxWidth = '500px';
+            modalContent.style.textAlign = 'center';
+            
+            modalContent.innerHTML = `
+                <h3 style="color: #4cc9f0; margin-bottom: 20px; font-size: 1.5rem;"><i class="fas fa-download"></i> SVG文件下载</h3>
+                <p style="color: #b8c1ec; margin-bottom: 25px; line-height: 1.6;">高清SVG矢量图下载功能需要后端支持。在实际部署中，这里可以链接到服务器上的SVG文件下载。</p>
+                <div style="display: flex; gap: 15px; justify-content: center;">
+                    <button onclick="this.parentElement.parentElement.parentElement.remove()" style="background: rgba(247, 37, 133, 0.2); border: 1px solid #f72585; color: #ffa8d9; padding: 12px 25px; border-radius: 30px; cursor: pointer; font-weight: bold; transition: all 0.3s ease;">
+                        关闭
+                    </button>
+                    <button onclick="window.location.href='#'" style="background: linear-gradient(90deg, #4361ee, #3a0ca3); color: white; padding: 12px 25px; border-radius: 30px; border: none; cursor: pointer; font-weight: bold; transition: all 0.3s ease;">
+                        模拟下载
+                    </button>
+                </div>
+            `;
+            
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+            
+            // 点击模态框外部关闭
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
